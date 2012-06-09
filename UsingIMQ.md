@@ -29,10 +29,37 @@ Now you can attach qdiscs (queueing disciplines) to the IMQ devices, as if they 
 You must use egress qdiscs, even for ingress traffic. (Perhaps that's just why you use IMQ.:-)
 
 We don't recommend CBQ as qdisc (it won't work well with IMQ, because of CBQ design issues), use HTB instead. (BTW, generally speaking, HTB is superior to CBQ.)
+Example of usage:
 
-So, the usual commands (just the device is imq0, or so): 
+`ip link set imq0 up`
 
-` tc qdisc add dev imq0 root handle 1: htb default 11`
+`tc qdisc add dev imq0 root handle 1: htb default 2`
+
+`tc class add dev imq0 parent 1: classid 1:1 htb rate 80000Kbit`
+`tc class add dev imq0 parent 1: classid 1:2 htb rate 80000Kbit`
+`tc class add dev imq0 parent 1:1 classid 1:10 htb rate 256kbit ceil 384kbit`
+`tc class add dev imq0 parent 1:1 classid 1:20 htb rate 512kbit ceil 648kbit`
+`tc filter add dev imq0 parent 1: protocol ip prio 1 u32 match ip dst aaa.aaa.aaa.aaa/bb match ip src ccc.ccc.ccc.ccc/dd flowid 1:10`
+`tc filter add dev imq0 parent 1: protocol ip prio 1 u32 match ip dst ddd.ddd.ddd.ddd/ee match ip src fff.fff.fff.fff/gg flowid 1:20`
+`iptables -t mangle -A PREROUTING -i ppp0 -j IMQ --todev 0`
+
+`iptables -t mangle -A PREROUTING -i ppp1 -j IMQ --todev 0`
+
+`ip link set imq1 up`
+
+`tc qdisc add dev imq1 root handle 2: htb default 2`
+
+`tc class add dev imq1 parent 2: classid 2:1 htb rate 80000Kbit`
+`tc class add dev imq1 parent 2: classid 2:2 htb rate 80000Kbit`
+`tc class add dev imq1 parent 2:1 classid 2:10 htb rate 256kbit ceil 384kbit`
+`tc class add dev imq1 parent 2:1 classid 2:20 htb rate 512kbit ceil 648kbit`
+`tc filter add dev imq1 parent 2: protocol ip prio 1 u32 match ip dst ccc.ccc.ccc.ccc/dd match ip src aaa.aaa.aaa.aaa/bb flowid 2:10`
+`tc filter add dev imq1 parent 2: protocol ip prio 1 u32 match ip dst fff.fff.fff.fff/gg match ip src ddd.ddd.ddd.ddd/ee flowid 2:20`
+`iptables -t mangle -A POSTROUTING -o ppp0 -j IMQ --todev 1`
+
+`iptables -t mangle -A POSTROUTING -o ppp1 -j IMQ --todev 1`
+
+
 
 ### Setting up rules for classifying packets 
 
