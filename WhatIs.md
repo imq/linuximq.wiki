@@ -9,7 +9,7 @@ The **IMQ** device has two common usage cases:
 •**Shaping over multiple interfaces**:
  Qdiscs get attached to devices. A consequence of this is that one qdisc can only handle traffic going to the interface it is attached to. Sometimes it is desireable to have global limits on multiple interfaces. With IMQ you can use iptables to specify which packets the qdiscs sees, so global limits can be placed.
 
-Usage:
+### Usage:
 By default you have two imq devices (imq0 and imq1). 
 These are dummy interfaces, you can do nothing but attach qdiscs to them. 
 Only egress qdiscs can be used, the current ingress qdisc is just another netfilter hooker. 
