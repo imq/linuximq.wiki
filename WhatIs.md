@@ -1,7 +1,6 @@
 # What is:
 
-
-The **imq** device has two common usage cases: 
+The **IMQ** device has two common usage cases: 
 
 •**Ingress shaping**:
  With linux only egress shaping is possible (except for the ingress queue which can only do rate limiting). IMQ enables you to use egress qdiscs for real ingress shaping.
