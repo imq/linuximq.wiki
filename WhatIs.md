@@ -1,6 +1,5 @@
 # What is:
 
-***
 
 The **imq** device has two common usage cases: 
 
