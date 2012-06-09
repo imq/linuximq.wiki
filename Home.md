@@ -1,5 +1,4 @@
-
-# Welcome to the linux IMQ  [Intermediate Queueing Device]
+### Welcome to the linux IMQ  [Intermediate Queueing Device]
 
 
 ### Contents:
