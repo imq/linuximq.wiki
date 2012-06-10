@@ -54,8 +54,11 @@ You can compile and install the kernel as you usually do.
 ### Installing IMQ support in iptables 
 
 What you will need: 
+
 1. a relatively recent iptables source
+
 2. the latest IMQ patch for the given version of iptables
+
 3. some familiarity with compiling and installing an application from source 
 
 Step-by-step instructions 
