@@ -1,3 +1,21 @@
+### IMQ Multi Queue 
+
+As from kernel 2.6.35 imq supports multi-queue. Thanks to Jussi Kivilinna.
+
+For multi-queue try this script for loading the module:
+
+#!/bin/sh
+IMQ_IS_MQ=$(modinfo imq | grep numqueues)
+if [ "$IMQ_IS_MQ" = "" ]; then
+    # load single-queue imq
+    modprobe imq
+else
+# load multi-queue imq
+    NUM_CPU=$(grep -c 'model name' /proc/cpuinfo)
+    modprobe imq numqueues=$NUM_CPU
+fi
+
+
 ### Loading kernel module 
 
 Note: If you compiled IMQ driver into the kernel (opposed to as a loadable module), you can skip this section.
@@ -82,4 +100,5 @@ As you may have noticed, you can use the "usual" iptables conditions (eg. incomi
 ### Setting up rules for packets to enter IMQ 
 
 You can use iptables MARK target (valid only in the mangle table)to mark packets, then you can use these marks either in the iptables rules with IMQ target, or in the filters of the qdisc attached to the IMQ device (or both). But you can get away without using MARK. It's just useful, but not mandatory.
+
 
