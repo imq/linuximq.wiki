@@ -87,11 +87,18 @@ You have compiled your kernel with netfilter debugging on ( CONFIG_NETFILTER_DEB
 ## Compile error ( structure has no member named `imq_flags') 
 Make ends in: 
 `CC      net/ipv4/netfilter/ipt_IMQ.o`
+
 `net/ipv4/netfilter/ipt_IMQ.c: In function `imq_target':`
+
 `net/ipv4/netfilter/ipt_IMQ.c:19: error: structure has no member named `imq_flags'`
+
 `make[3]: *** [net/ipv4/netfilter/ipt_IMQ.o] Error 1`
+
 `make[2]: *** [net/ipv4/netfilter] Error 2`
+
 `make[1]: *** [net/ipv4] Error 2`
+
 `make: *** [net] Error 2`
+
 Solution: Enable `CONFIG_IMQ` in your kernel .config 
 
