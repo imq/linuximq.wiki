@@ -39,9 +39,12 @@ You haven't patched/rebuilt/installed iptables correct. The iptables IMQ target 
 # 5.Should I not compile IMQ as a kernel module?
 
 You can use IMQ as module safely: 
+
 Under 2.4 compiling (and using) IMQ as a dynamically loadable kernel module is perfectly fine and heavily tested.
- Under 2.6 if you use patch linux-2.6.7-imq1 or newer ones you are OK, modules work fine.
- If you are still using older patches there were problems:
+
+Under 2.6 if you use patch linux-2.6.7-imq1 or newer ones you are OK, modules work fine.
+
+If you are still using older patches there were problems:
 
  • compiling IMQ device driver (imq.o) as a kernel module caused the kernel compilation to stop with an error; this issue was solved ages ago
 
