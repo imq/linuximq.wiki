@@ -2,19 +2,9 @@
 
 As from kernel 2.6.35 imq supports multi-queue. Thanks to Jussi Kivilinna.
 
-For multi-queue try this script for loading the module:
+For multi-queue try this [script](https://github.com/imq/linuximq/blob/master/kernel/v2.6-multiqueue/load-imq-multiqueue.sh) for loading the module or use this command:
 
-#!/bin/sh
-IMQ_IS_MQ=$(modinfo imq | grep numqueues)
-if [ "$IMQ_IS_MQ" = "" ]; then
-    # load single-queue imq
-    modprobe imq
-else
-# load multi-queue imq
-    NUM_CPU=$(grep -c 'model name' /proc/cpuinfo)
-    modprobe imq numqueues=$NUM_CPU
-fi
-
+`modprobe imq numqueues=<NUMBER_OF_CPU>`
 
 ### Loading kernel module 
 
