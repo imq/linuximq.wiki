@@ -14,7 +14,11 @@ It seems to be pretty stable, a lot of people are using it without problems. The
 Another thing to note is that touching localy generated traffic may cause problems. 
 
 # 3.When do packets reach the device (qdisc) ? 
-The imq device registers NF_IP_PRE_ROUTING (for ingress) and NF_IP_POST_ROUTING (egress) netfilter hooks. These hooks are also registered by iptables. Hooks can be registered with different priorities which determine the order in which the registered functions will be called. Packet delivery to the imq device in NF_IP_PRE_ROUTING happens directly after the mangle table has been passed (not in the table itself!). In NF_IP_POST_ROUTING packets reach the device after ALL tables have been passed. This means you will be able to use netfilter marks for classifying incoming and outgoing packets. Packets seen in NF_IP_PRE_ROUTING include the ones that will be dropped by packet filtering later (since they already occupied bandwidth), in NF_IP_POST_ROUTING only packets which already passed packet filtering are seen.
+The imq device registers NF_IP_PRE_ROUTING (for ingress) and NF_IP_POST_ROUTING (egress) netfilter hooks. These hooks are also registered by iptables. Hooks can be registered with different priorities which determine the order in which the registered functions will be called. 
+Packet delivery to the imq device in NF_IP_PRE_ROUTING happens directly after the mangle table has been passed (not in the table itself!). 
+In NF_IP_POST_ROUTING packets reach the device after ALL tables have been passed. This means you will be able to use netfilter marks for classifying incoming and outgoing packets. 
+
+Packets seen in NF_IP_PRE_ROUTING include the ones that will be dropped by packet filtering later (since they already occupied bandwidth), in NF_IP_POST_ROUTING only packets which already passed packet filtering are seen.
 
 # 4.Common seen messages/errors 
 
@@ -37,9 +41,14 @@ You haven't patched/rebuilt/installed iptables correct. The iptables IMQ target 
 You can use IMQ as module safely: 
 Under 2.4 compiling (and using) IMQ as a dynamically loadable kernel module is perfectly fine and heavily tested.
  Under 2.6 if you use patch linux-2.6.7-imq1 or newer ones you are OK, modules work fine.
- If you are still using older patches there were problems: • compiling IMQ device driver (imq.o) as a kernel module caused the kernel compilation to stop with an error; this issue was solved ages ago
+ If you are still using older patches there were problems:
+
+ • compiling IMQ device driver (imq.o) as a kernel module caused the kernel compilation to stop with an error; this issue was solved ages ago
+
  • unloading (=rmmod='ing) the IMQ device driver module (imq.o) caused a kernel panic; this issue has been solved also
+
  • when used as a kernel module, the IMQ driver did nothing; this issue came from the previous (kernel panic when unloading), and has been solved
+
  We recommend not using any IMQ patch earlier than linux-2.6.7-imq1 (for 2.6 kernels) or linux-2.4.26-imq.diff (2.4 kernels). (These patches apply on earlier versions as well, than their names suggest.) 
 
 # 6.I need more than two IMQ devices. How can I create more? 
@@ -47,8 +56,11 @@ Under 2.4 compiling (and using) IMQ as a dynamically loadable kernel module is p
 Note that if you ever need more than 16 devices, there is no other option than to dive into the source code, because there is a hard-coded limit: `#define IMQ_MAX_DEVS 16`.
 Remember, you can set the number of imq devices (imq0, imq1, ...) before the IMQ device driver is initialized.
 That means that if you use IMQ as
+
  • compiled into kernel, you can give (via your bootloader) your kernel the parameter imq.numdevs = n (of course, without any spaces on both sides of the equal sign), where n is the number of devices you want
+
  • loadable kernel module, you can give modprobe the parameter numdevs = n (of course, without any spaces on both sides of the equal sign), where n is the number of devices you want. Remember, that first you have to unload the module, to load it with a different numdevs parameter.
+
  You can safely initialize IMQ with more devices created than is actually used. The only disadvantage is some dozen of bytes kernel memory allocated per device.  
 
 # 7.When does IMQ (and filters attached to the IMQ device) see the packets - relative to NAT?
