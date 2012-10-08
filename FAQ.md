@@ -57,7 +57,9 @@ If you are still using older patches there were problems:
 # 6.I need more than two IMQ devices. How can I create more? 
 
 Note that if you ever need more than 16 devices, there is no other option than to dive into the source code, because there is a hard-coded limit: `#define IMQ_MAX_DEVS 16`.
+
 Remember, you can set the number of imq devices (imq0, imq1, ...) before the IMQ device driver is initialized.
+
 That means that if you use IMQ as
 
  • compiled into kernel, you can give (via your bootloader) your kernel the parameter imq.numdevs = n (of course, without any spaces on both sides of the equal sign), where n is the number of devices you want
@@ -69,6 +71,7 @@ That means that if you use IMQ as
 # 7.When does IMQ (and filters attached to the IMQ device) see the packets - relative to NAT?
 
 The default behaviour is that in PREROUTING, IMQ sees the packets before NAT, and in POSTROUTING, IMQ sees packets after NAT.
+
 With the default behaviour, on a NATing (masquerading) machine, you should set up your IMQ devices like this, to enable QoS u32 filters to see packets before NAT (that is, classify according to private IP addresses).
 
 If eth1 is the interface facing the network with private addresses, then you should say: 
@@ -80,7 +83,9 @@ Now QoS u32 filters attached to imq0 and imq1 both see the private IP addresses 
 # 8.Can I change the way IMQ hooks in netfilter? (Can I make IMQ see packets in PREROUTING/POSTROUTING before/after (de)NAT?) 
 
 Yes, you can. 
+
 With 2.6 series kernels, you can easily change it at configuration time. (Look at Device drivers_/_Networking support_/_IMQ behavior (PRE/POSTROUTING).)
+
 With 2.4 series kernels, currently the only way is to edit the source, and recompile your kernel.
 
 To hook after NAT in PREROUTING: find the priority member (the last member) of the imq_ingress_ipv4 structure in `linux/drivers/net/imq.c`, and change from `NF_IP_PRI_MANGLE + 1 to NF_IP_PRI_NAT_DST + 1`. Similarly, change the priority member (last member, too) of imq_ingress_ipv6 from `NF_IP6_PRI_MANGLE + 1` to `NF_IP6_PRI_NAT_DST + 1`.
