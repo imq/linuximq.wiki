@@ -9,7 +9,7 @@
 5. [Jamal's IMQ replacement (stuffing IMQ behaviour into the dummy device)](http://lwn.net/Articles/121407/)
 6. [Kernel Packet Traveling Diagram (KPTD)](http://www.docum.org/docum.org/kptd/)
 7. [Linux Kernel](https://www.kernel.org/)
-8. [Linux Netfilter] [http://www.netfilter.org/]
+8. [Linux Netfilter] (http://www.netfilter.org/)
 9. [Official IMQ mailing list](http://groups.yahoo.com/group/linuximq/)
 
 
