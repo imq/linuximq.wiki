@@ -121,7 +121,7 @@ Make ends in:
 
 Solution: Enable `CONFIG_IMQ` in your kernel .config 
 
-## What is Multi Queue patch
+## 10. What is Multi Queue patch
 
 Patch doesn't actively dispatch separate CPUs but depends on either RPS or 
 multi-IRQ NIC to have packets running through multiple CPUs. 
