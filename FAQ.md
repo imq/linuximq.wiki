@@ -121,3 +121,13 @@ Make ends in:
 
 Solution: Enable `CONFIG_IMQ` in your kernel .config 
 
+## What is Multi Queue patch
+
+Patch doesn't actively dispatch separate CPUs but depends on either RPS or 
+multi-IRQ NIC to have packets running through multiple CPUs. 
+Multi-queues on IMQ then tries to avoid serialization by single qdisc lock.
+
+This should work best with combined with new RPS & RFS features of 2.6.35. 
+(see [here](http://lwn.net/Articles/362339/) and [here](http://lwn.net/Articles/382428/))
+
+
