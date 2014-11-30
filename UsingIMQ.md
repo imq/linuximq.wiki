@@ -44,11 +44,17 @@ Example of usage:
 `tc qdisc add dev imq0 root handle 1: htb default 2`
 
 `tc class add dev imq0 parent 1: classid 1:1 htb rate 80000Kbit`
+
 `tc class add dev imq0 parent 1: classid 1:2 htb rate 80000Kbit`
+
 `tc class add dev imq0 parent 1:1 classid 1:10 htb rate 256kbit ceil 384kbit`
+
 `tc class add dev imq0 parent 1:1 classid 1:20 htb rate 512kbit ceil 648kbit`
+
 `tc filter add dev imq0 parent 1: protocol ip prio 1 u32 match ip dst aaa.aaa.aaa.aaa/bb match ip src ccc.ccc.ccc.ccc/dd flowid 1:10`
+
 `tc filter add dev imq0 parent 1: protocol ip prio 1 u32 match ip dst ddd.ddd.ddd.ddd/ee match ip src fff.fff.fff.fff/gg flowid 1:20`
+
 `iptables -t mangle -A PREROUTING -i ppp0 -j IMQ --todev 0`
 
 `iptables -t mangle -A PREROUTING -i ppp1 -j IMQ --todev 0`
@@ -58,11 +64,17 @@ Example of usage:
 `tc qdisc add dev imq1 root handle 2: htb default 2`
 
 `tc class add dev imq1 parent 2: classid 2:1 htb rate 80000Kbit`
+
 `tc class add dev imq1 parent 2: classid 2:2 htb rate 80000Kbit`
+
 `tc class add dev imq1 parent 2:1 classid 2:10 htb rate 256kbit ceil 384kbit`
+
 `tc class add dev imq1 parent 2:1 classid 2:20 htb rate 512kbit ceil 648kbit`
+
 `tc filter add dev imq1 parent 2: protocol ip prio 1 u32 match ip dst ccc.ccc.ccc.ccc/dd match ip src aaa.aaa.aaa.aaa/bb flowid 2:10`
+
 `tc filter add dev imq1 parent 2: protocol ip prio 1 u32 match ip dst fff.fff.fff.fff/gg match ip src ddd.ddd.ddd.ddd/ee flowid 2:20`
+
 `iptables -t mangle -A POSTROUTING -o ppp0 -j IMQ --todev 1`
 
 `iptables -t mangle -A POSTROUTING -o ppp1 -j IMQ --todev 1`
@@ -76,13 +88,17 @@ Everything is set up now, let's make certain packets enter the IMQ device:
 For incoming packets: 
 
 `iptables -t mangle -A PREROUTING [conditions] -j IMQ --todev 0    # these packets will enter imq0`
+
 `iptables -t mangle -A PREROUTING [conditions] -j IMQ --todev 1    # these packets will enter imq1`
+
 `iptables -t mangle -A PREROUTING [conditions] -j IMQ --todev 2    # these packets will enter imq2`
 
 For outgoing packets: 
 
 `iptables -t mangle -A POSTROUTING [conditions] -j IMQ --todev 0    # these packets will enter imq0`
+
 `iptables -t mangle -A POSTROUTING [conditions] -j IMQ --todev 1    # these packets will enter imq1`
+
 `iptables -t mangle -A POSTROUTING [conditions] -j IMQ --todev 2    # these packets will enter imq2`
 
 As you may have noticed, you can use the "usual" iptables conditions (eg. incoming interface, outgoing interface, etc.) allowed in the mangle table's chains. IMQ is just an iptables target here. 
