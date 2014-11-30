@@ -35,18 +35,28 @@ Configure the kernel as you used to (eg. menuconfig, xconfig, oldconfig, config,
 You must set at least these variables to have IMQ work: 
 
 `CONFIG_IMQ (Network device support/IMQ (intermediate queueing device) support)`
-` CONFIG_IP_NF_TARGET_IMQ (Networking options/IP: Netfilter Configuration/IMQ target support)` and its dependencies: 
+
+`CONFIG_IP_NF_TARGET_IMQ (Networking options/IP: Netfilter Configuration/IMQ target support)` and its dependencies: 
+
 `CONFIG_NETFILTER (Networking options/Network packet filtering (replaces ipchains))`
+
 `CONFIG_IP_NF_IPTABLES (Networking options/IP: Netfilter Configuration/IP tables support (required for filtering/masq/NAT))`
+
 `CONFIG_IP_NF_MANGLE (Networking options/IP: Netfilter Configuration/Packet mangling)`
 
 `optionally CONFIG_IP6_NF_TARGET_IMQ (Networking options/IPv6: Netfilter Configuration/IMQ target support)`
+
 `CONFIG_IPV6 (Networking options/The IPv6 protocol)`
+
 `CONFIG_IP6_NF_IPTABLES (Networking options/IPv6: Netfilter Configuration/IP6 tables support (required for filtering/masq/NAT))`
+
 `CONFIG_IP6_NF_MANGLE (Networking options/IPv6: Netfilter Configuration/Packet mangling)`
 
 `CONFIG_NET_SCHED (Networking options/QoS and/or fair queueing/QoS and/or fair queueing)`
-`CONFIG_IP_NF_TARGET_MARK (Networking options/IP: Netfilter Configuration/MARK target support)` `CONFIG_IP6_NF_TARGET_MARK (Networking options/IPv6: Netfilter Configuration/MARK target support) and some netfilter match targets`
+
+`CONFIG_IP_NF_TARGET_MARK (Networking options/IP: Netfilter Configuration/MARK target support)` 
+
+`CONFIG_IP6_NF_TARGET_MARK (Networking options/IPv6: Netfilter Configuration/MARK target support) and some netfilter match targets`
 
 You can put any or all of these parts in modules if you like (and is possible because of dependencies). 
 You can compile and install the kernel as you usually do. 
