@@ -130,4 +130,6 @@ Multi-queues on IMQ then tries to avoid serialization by single qdisc lock.
 This should work best with combined with new RPS & RFS features of 2.6.35. 
 (see [here](http://lwn.net/Articles/362339/) and [here](http://lwn.net/Articles/382428/))
 
+Script for multi-queue https://github.com/imq/linuximq/blob/master/kernel/v2.6-multiqueue/load-imq-multiqueue.sh
+
 
