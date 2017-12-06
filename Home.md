@@ -10,7 +10,8 @@
 6. [Kernel Packet Traveling Diagram (KPTD)](http://www.docum.org/docum.org/kptd/)
 7. [Linux Kernel](https://www.kernel.org/)
 8. [Linux Netfilter] (http://www.netfilter.org/)
-9. [Official IMQ mailing list](http://groups.yahoo.com/group/linuximq/)
+9. [The Intermediate queueing device](https://github.com/imq/linuximq/wiki/The-Intermediate-queueing-device)
+10. [Official IMQ mailing list](http://groups.yahoo.com/group/linuximq/)
 
 
 
