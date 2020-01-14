@@ -11,7 +11,6 @@
 7. [FAQ](https://github.com/imq/linuximq/wiki/FAQ)
 8. [Jamal's IMQ replacement (stuffing IMQ behaviour into the dummy device)](http://lwn.net/Articles/121407/)
 9. [Linux Netfilter](http://www.netfilter.org/) & [Linux kernel](http://www.kernel.org/)
-10. [Official IMQ mailing list](http://groups.yahoo.com/group/linuximq/)
 
 
 
