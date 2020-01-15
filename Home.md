@@ -7,9 +7,9 @@
 3. [Patching Kernel/IPTABLES](https://github.com/imq/linuximq/wiki/PatchingKernel)
 4. [IMQ Traveling Diagram](https://github.com/imq/linuximq/wiki/IMQ-traversal) 
 5. [Kernel Packet Traveling Diagram (KPTD)](http://www.docum.org/docum.org/kptd/)
-6. [The Intermediate queueing device](https://github.com/imq/linuximq/wiki/The-Intermediate-queueing-device)
-7. [Jamal's IMQ replacement (stuffing IMQ behaviour into the dummy device)](http://lwn.net/Articles/121407/)
-8. [IMQ replacement with IFB (Intermediate Functional Block)](https://wiki.linuxfoundation.org/networking/ifb)
+6. [The Intermediate queueing device (IMQ)](https://github.com/imq/linuximq/wiki/The-Intermediate-queueing-device)
+7. [IMQ replacement with IFB (Intermediate Functional Block)](https://wiki.linuxfoundation.org/networking/ifb)
+8. [Dummy interface IMQ replacement](http://lwn.net/Articles/121407/)
 9. [FAQ](https://github.com/imq/linuximq/wiki/FAQ)
 
 
